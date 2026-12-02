@@ -14,7 +14,7 @@
     </entry>
     <entry>
       <string>preloadProgramFile</string>
-      <file>/home/dennis/programm.hex</file>
+      <file>/home/dennis/Digital_Projekte/4bit-cpu/programm.hex</file>
     </entry>
   </attributes>
   <visualElements>
@@ -24,17 +24,17 @@
       <pos x="940" y="380"/>
     </visualElement>
     <visualElement>
-      <elementName>pc_8bit.dig</elementName>
+      <elementName>PC_8bit.dig</elementName>
       <elementAttributes/>
       <pos x="940" y="-280"/>
     </visualElement>
     <visualElement>
-      <elementName>ram_256x8.dig</elementName>
+      <elementName>RAM_256x8.dig</elementName>
       <elementAttributes/>
       <pos x="1000" y="0"/>
     </visualElement>
     <visualElement>
-      <elementName>ALU_Core.dig</elementName>
+      <elementName>ALU_4bit.dig</elementName>
       <elementAttributes/>
       <pos x="960" y="980"/>
     </visualElement>
@@ -44,12 +44,12 @@
       <pos x="980" y="1300"/>
     </visualElement>
     <visualElement>
-      <elementName>OUT_REG.dig</elementName>
+      <elementName>OUT_4bit.dig</elementName>
       <elementAttributes/>
       <pos x="980" y="1640"/>
     </visualElement>
     <visualElement>
-      <elementName>Control_Unit.dig</elementName>
+      <elementName>cpu-microcode.dig</elementName>
       <elementAttributes/>
       <pos x="-40" y="660"/>
     </visualElement>
