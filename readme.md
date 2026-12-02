@@ -67,6 +67,32 @@ Peripheral-related files:
 Main circuit integrating all files listed above
 * [4 Bit Computer](Computer_4bit.dig)
 
+### CPU Stepper
+
+![cpu-stepper.png](doc/cpu-stepper.png)
+
+### CPU Microcode
+
+![cpu-microcode.png](doc/cpu-microcode.png)
+
+### PC
+![pc.png](doc/pc.png)
+
+### IR
+
+![ir.png](doc/ir.png)
+
+### ALU
+
+![alu.png](doc/alu.png)
+
+### RAM
+
+![ram.png](doc/ram.png)
+
+### OUT Register
+
+![out.png](doc/out.png)
 
 
 ## References
