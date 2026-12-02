@@ -61,7 +61,7 @@
           <string>CLOCK</string>
         </entry>
       </elementAttributes>
-      <pos x="-160" y="1160"/>
+      <pos x="-220" y="1160"/>
     </visualElement>
     <visualElement>
       <elementName>And</elementName>
@@ -72,11 +72,15 @@
       <elementName>Button</elementName>
       <elementAttributes>
         <entry>
+          <string>Label</string>
+          <string>RESET</string>
+        </entry>
+        <entry>
           <string>activeLow</string>
           <boolean>true</boolean>
         </entry>
       </elementAttributes>
-      <pos x="120" y="-220"/>
+      <pos x="-200" y="-220"/>
     </visualElement>
     <visualElement>
       <elementName>PullUp</elementName>
@@ -841,7 +845,7 @@
       <p2 x="1480" y="900"/>
     </wire>
     <wire>
-      <p1 x="-160" y="1160"/>
+      <p1 x="-220" y="1160"/>
       <p2 x="220" y="1160"/>
     </wire>
     <wire>
@@ -1145,7 +1149,7 @@
       <p2 x="1500" y="1240"/>
     </wire>
     <wire>
-      <p1 x="120" y="-220"/>
+      <p1 x="-200" y="-220"/>
       <p2 x="180" y="-220"/>
     </wire>
     <wire>
