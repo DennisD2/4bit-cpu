@@ -24,3 +24,5 @@ various registers and other fancy things.
 To load and run the CPU, the digital design tool "Digital" is required.
 The tool can be downloaded from github: https://github.com/hneemann/digital .
 
+## References
+The code was created in heavy discussion with Gemini AI.
