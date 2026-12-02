@@ -9,7 +9,7 @@ various registers and other fancy things.
 ### Features
 #### CPU
 * 4 Bit data bus
-* 8 bit address bus, to address up to 256 memory locations
+* 8 Bit address bus, to address up to 256 memory locations
 * Microcode ROM 7 steps x 24 bit
 * Microcode Stepper 7 steps based on 74138
 * 74181 ALU (registers ACC,B)
