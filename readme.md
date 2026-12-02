@@ -34,5 +34,25 @@ Download file Digital.zip
  java -jar Digital.jar 
 ```
 
+## Details
+Elements of the complete system are organized in files. All files contain
+some schematics, which forms a part of CPU or peripheral RAM.
+
+CPU-related files:
+* [Microcode Stepper](cpu-stepper.dig)
+* [Microcode ROM](cpu-microcode.dig)
+* [Program counter](PC_8bit.dig)
+* [Instruction register](IR.dig)
+* [ALU](ALU_4bit.dig)
+* [OUT output register](OUT_4bit.dig)
+
+Peripheral-related files:
+* [RAM](RAM_256x8.dig)
+
+Main circuit integrating all files listed above
+* [4 Bit Computer](Computer_4bit.dig)
+
+
+
 ## References
 The code was created in heavy discussion with Gemini AI.
