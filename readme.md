@@ -7,6 +7,8 @@ also can run a simulation of designed circuits.
 There you can single-step though microcode, see what is happening in
 various registers and other fancy things.
 
+![complete.png](doc/complete.png)
+
 ### Features
 #### CPU
 * 4 Bit data bus
