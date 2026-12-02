@@ -39,6 +39,12 @@ Download file Digital.zip
 Code to be filled into RAM on startup of simulation is located in file
 [programm.hex](programm.hex).
 
+Simplest content to test:
+```
+v2.0 raw
+13 44 e0 f0
+```
+
 ## Details
 Elements of the complete system are organized in files. All files contain
 some schematics, which forms a part of CPU or peripheral RAM.
