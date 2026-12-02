@@ -11,7 +11,9 @@ various registers and other fancy things.
 #### CPU
 * 4 Bit data bus
 * 8 Bit address bus, to address up to 256 memory locations
-* Microcode ROM 7 steps x 24 bit
+* Microcode ROM 16 instructions (128 x 24 bit)
+  * 16 instruction, 8 steps per instruction, so 128 lines
+  * per line 24 bits to control the hardware
 * Microcode Stepper 7 steps based on 74138
 * 74181 ALU (registers ACC,B)
 * PC program counter
