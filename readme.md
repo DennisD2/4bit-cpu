@@ -1,0 +1,26 @@
+## 4 Bit CPU
+A simple 4 Bit CPU connected with RAM.
+So, it is even a simple 4 bit computer.
+
+The complete design can run inside  digital design tool "Digital".
+There you can single-step though microcode, see what is happening in
+various registers and other fancy things.
+
+### Features
+#### CPU
+* 4 Bit data bus
+* 8 bit address bus, to address up to 256 memory locations
+* Microcode ROM 7 steps x 24 bit
+* Microcode Stepper 7 steps based on 74138
+* 74181 ALU (registers ACC,B)
+* PC program counter
+* IR instruction register
+* OUT output register
+
+#### RAM
+* 256x8 bit RAM
+
+## Tools required
+To load and run the CPU, the digital design tool "Digital" is required.
+The tool can be downloaded from github: https://github.com/hneemann/digital .
+
