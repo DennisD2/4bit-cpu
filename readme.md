@@ -2,7 +2,8 @@
 A simple 4 Bit CPU connected with RAM.
 So, it is even a simple 4 bit computer.
 
-The complete design can run inside  digital design tool "Digital".
+The complete design can run inside digital design tool "Digital", which
+also can run a simulation of designed circuits.
 There you can single-step though microcode, see what is happening in
 various registers and other fancy things.
 
@@ -21,7 +22,7 @@ various registers and other fancy things.
 * 256x8 bit RAM
 
 ## Tools required
-To load and run the CPU, the digital design tool "Digital" is required.
+To load and run the design, the digital design tool "Digital" is required.
 The tool can be downloaded from GitHub: https://github.com/hneemann/digital .
 
 #### Download 
@@ -33,6 +34,10 @@ Download file Digital.zip
  cd Digital/
  java -jar Digital.jar 
 ```
+
+## Code for the 4 Bit CPU
+Code to be filled into RAM on startup of simulation is located in file
+[programm.hex](programm.hex).
 
 ## Details
 Elements of the complete system are organized in files. All files contain
