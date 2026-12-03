@@ -187,8 +187,12 @@ from data bus DBUS_IN.
 ![out.png](doc/out.png)
 
 ## Address MUX
-To allow commands that read and writw from/to RAM.
+To allow commands that read and write from/to RAM.
+output address value is either a 8-bit value from RAM_OUT
+or an 4-bit value from data bus with leading nibble set to
+zero.
 
+![address-mux.png](doc/address-mux.png)
 
 
 ## Opcodes
@@ -299,6 +303,10 @@ make it possible to use RESET button to restart, but this is not done so far.
 | T0   | 78          | 000408          | RAM_OE, IR_LOAD | Fetch byte from RAM |
 | T1   | 79          | 000001          | PC_INC          | Increment PC        |
 | T2   | 7A          | 03E0C0          | HALT            | CPU stops           |
+
+#### STA
+
+#### LDA
 
 ## References
 The code was created in heavy discussion with Gemini AI.
