@@ -283,3 +283,5 @@ make it possible to use RESET button to restart, but this is not done so far.
 
 ## References
 The code was created in heavy discussion with Gemini AI.
+
+* *Digital* tool, https://github.com/hneemann/digital
