@@ -56,7 +56,7 @@
           <string>CLOCK</string>
         </entry>
       </elementAttributes>
-      <pos x="-200" y="-140"/>
+      <pos x="-200" y="1200"/>
     </visualElement>
     <visualElement>
       <elementName>And</elementName>
@@ -1022,10 +1022,6 @@ and puts it to DBUS</string>
       <p2 x="1320" y="-140"/>
     </wire>
     <wire>
-      <p1 x="-200" y="-140"/>
-      <p2 x="-100" y="-140"/>
-    </wire>
-    <wire>
       <p1 x="440" y="1420"/>
       <p2 x="500" y="1420"/>
     </wire>
@@ -1228,6 +1224,10 @@ and puts it to DBUS</string>
     <wire>
       <p1 x="0" y="1580"/>
       <p2 x="580" y="1580"/>
+    </wire>
+    <wire>
+      <p1 x="-200" y="1200"/>
+      <p2 x="-100" y="1200"/>
     </wire>
     <wire>
       <p1 x="200" y="1200"/>
@@ -1966,7 +1966,7 @@ and puts it to DBUS</string>
       <p2 x="1120" y="0"/>
     </wire>
     <wire>
-      <p1 x="-100" y="-140"/>
+      <p1 x="-100" y="1200"/>
       <p2 x="-100" y="1520"/>
     </wire>
     <wire>
