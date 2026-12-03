@@ -65,6 +65,18 @@ Which means:
 * 0xE0 (OUT)
 * 0xF0 (HLT)
 
+STA/LDA:
+```
+v2.0 raw
+15 30 80 12 20 80 E0 F
+```
+* 0x15 (LDI 5)
+* 0x30 0x80 (STA 0x80)
+* 0x12 (LDI 2)
+* 0x20 0x80 (LDA 0x80)
+* 0xE0 (OUT)
+* 0xF0 (HLT)
+
 ## Details
 Elements of the complete system are organized in files. All files contain
 some schematics, which forms a part of CPU or peripheral RAM.
@@ -76,6 +88,7 @@ CPU-related files:
 * [Instruction register](IR.dig)
 * [ALU](ALU_4bit.dig)
 * [OUT output register](OUT_4bit.dig)
+* [Address MUX](address-mux.dig)
 
 Peripheral-related files:
 * [RAM](RAM_256x8.dig)
@@ -173,18 +186,24 @@ from data bus DBUS_IN.
 
 ![out.png](doc/out.png)
 
+## Address MUX
+To allow commands that read and writw from/to RAM.
+
+
+
 ## Opcodes
 An opcode has width 4 bits. So we can have 16 different opcodes.
 
 In following table:
-* x means a 4-bit value [0..F]
+* x means a 4-bit value [0 .. 0xF]
+* adr means an 8-bit memory address [0 .. 0xFF]
 
 | OpCode | Mnemnonic | Meaning                                |
 |--------|-----------|----------------------------------------|
 | 0x     | NOP       | No Operation                           |
 | 1x     | LDI x     | Load immediatedly value x to ACC       |
-| 2x     |           |                                        |
-| 3x     |           |                                        |
+| 2x     | LDA adr   | Read from RAM address adr to ACC       |
+| 3x     | STA adr   | Store ACC to RAM address adr           |
 | 4x     | ADDI x    | Add immediatedly value x to ACC        |
 | 5x     | SUBI x    | Subtract immediatedly value x from ACC |
 | 6x     |           |                                        |
