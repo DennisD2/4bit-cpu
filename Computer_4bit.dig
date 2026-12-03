@@ -861,6 +861,11 @@ and puts it to DBUS</string>
       </elementAttributes>
       <pos x="900" y="240"/>
     </visualElement>
+    <visualElement>
+      <elementName>cpu-flags.dig</elementName>
+      <elementAttributes/>
+      <pos x="220" y="280"/>
+    </visualElement>
   </visualElements>
   <wires>
     <wire>
