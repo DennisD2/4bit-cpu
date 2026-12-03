@@ -77,6 +77,22 @@ v2.0 raw
 * 0xE0 (OUT)
 * 0xF0 (HLT)
 
+JMP / JZ:
+```
+v2.0 raw
+15 E0 51 70 08 60 01 E0 F0
+```
+which translates to:
+```
+* 0x00:   0x15        LDI   5
+* 0x01:   0xE0        OUT
+* 0x02:   0x51        SUBI  1
+* 0x03:   0x70 0x08   JZ    0x08
+* 0x05:   0x60 0x01   JMP   0x01
+* 0x07:   0xE0        OUT
+* 0x08:   0xF0        HLT
+```
+
 ## Details
 Elements of the complete system are organized in files. All files contain
 some schematics, which forms a part of CPU or peripheral RAM.
@@ -210,8 +226,8 @@ In following table:
 | 3x     | STA adr   | Store ACC to RAM address adr           |
 | 4x     | ADDI x    | Add immediatedly value x to ACC        |
 | 5x     | SUBI x    | Subtract immediatedly value x from ACC |
-| 6x     |           |                                        |
-| 7x     |           |                                        |
+| 6x     | JMP adr   | Jump to adr                            |
+| 7x     | JZ adr    | Jump to adr, if zero flag is set       |
 | 8x     |           |                                        |
 | 9x     |           |                                        |
 | Ax     |           |                                        |
@@ -307,6 +323,10 @@ make it possible to use RESET button to restart, but this is not done so far.
 #### STA
 
 #### LDA
+
+#### JMP
+
+#### JZ
 
 ## References
 The code was created in heavy discussion with Gemini AI.
