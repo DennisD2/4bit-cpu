@@ -179,24 +179,24 @@ An opcode has width 4 bits. So we can have 16 different opcodes.
 In following table:
 * x means a 4-bit value [0..F]
 
-| OpCode | Mnemnonic | Meaning                           |
-|--------|-----------|-----------------------------------|
-| 0x     | NOP       | No Operation                      |
-| 1x     | LDI x     | Load Immediatedly value x to ACC  |
-| 2x     |           |                                   |
-| 3x     |           |                                   |
-| 4x     | ADDI x    | Add Immediatedly value x to ACC   |
-| 5x     |           |                                   |
-| 6x     |           |                                   |
-| 7x     |           |                                   |
-| 8x     |           |                                   |
-| 9x     |           |                                   |
-| Ax     |           |                                   |
-| Bx     |           |                                   |
-| Cx     |           |                                   |
-| Dx     |           |                                   |
-| E0     | OUT       | copy value of ACC to OUT register |
-| F0     | HALT      | Halt CPU, stops any execution     |
+| OpCode | Mnemnonic | Meaning                                |
+|--------|-----------|----------------------------------------|
+| 0x     | NOP       | No Operation                           |
+| 1x     | LDI x     | Load immediatedly value x to ACC       |
+| 2x     |           |                                        |
+| 3x     |           |                                        |
+| 4x     | ADDI x    | Add immediatedly value x to ACC        |
+| 5x     | SUBI x    | Subtract immediatedly value x from ACC |
+| 6x     |           |                                        |
+| 7x     |           |                                        |
+| 8x     |           |                                        |
+| 9x     |           |                                        |
+| Ax     |           |                                        |
+| Bx     |           |                                        |
+| Cx     |           |                                        |
+| Dx     |           |                                        |
+| E0     | OUT       | copy value of ACC to OUT register      |
+| F0     | HALT      | Halt CPU, stops any execution          |
 
 ### Microcode for different opcodes
 
