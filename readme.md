@@ -182,10 +182,72 @@ In following table:
 | E0     | OUT       | copy value of ACC to OUT register |
 | F0     | HALT      | Halt CPU, stops any execution     |
 
-### What is microcode for opcodes
+### Microcode for different opcodes
+
+Opcodes are executed in microcode steps. Three steps are usually always the same:
+T0, T1 and the last step, called Tn:
+
+| Step       | ROM Address | ROM value (hex) | Controls        | Meaning                 |
+|------------|-------------|-----------------|-----------------|-------------------------|
+| T0         | 0           | 000408          | RAM_OE, IR_LOAD | Fetch byte from RAM     |
+| T1         | 1           | 000001          | PC_INC          | Increment PC            |
+| T2..T[n-1] | 2..[n-1]    | ...             | ...             | Opcode specific actions |
+| Tn         | 2           | 000001          | STEP_RST        | restart stepper         |
+
+Below, the opcodes are described in detail. Detail means, what happens when at
+control lines.
 
 #### NOP
 
+| Step | ROM Address | ROM value (hex) | Controls        | Meaning             |
+|------|-------------|-----------------|-----------------|---------------------|
+| T0   | 0           | 000408          | RAM_OE, IR_LOAD | Fetch byte from RAM |
+| T1   | 1           | 000001          | PC_INC          | Increment PC        |
+| T2   | 2           | 000001          | STEP_RST        | restart stepper     |  
+
+#### LDI x
+
+| Step | ROM Address | ROM value (hex) | Controls        | Meaning             |
+|------|-------------|-----------------|-----------------|---------------------|
+| T0   | 8           | 000408          | RAM_OE, IR_LOAD | Fetch byte from RAM |
+| T1   | 9           | 000001          | PC_INC          | Increment PC        |
+| T2   | A           | 000110          | IR_OE, ACC_LOAD | ACC := x            |
+| T3   | B           | 080000          | STEP_RST        | restart stepper     |
+
+#### ADDI x
+In step T3, a plus operation is done inside ALU. ALU_S = 9 is function code to do plus
+operation. ALU_M is/stays high, so we are in arithmetic mode.
+
+| Step | ROM Address | ROM value (hex) | Controls                      | Meaning             |
+|------|-------------|-----------------|-------------------------------|---------------------|
+| T0   | 20          | 000408          | RAM_OE, IR_LOAD               | Fetch byte from RAM |
+| T1   | 21          | 000001          | PC_INC                        | Increment PC        |
+| T2   | 22          | 000120          | IR_OE, B_LOAD                 | B := x              |
+| T3   | 23          | 052090          | ALU_S=9, CN, ALU_OE, ACC_LOAD | ACC := ACC + B      |
+| T4   | 24          | 080000          | STEP_RST                      | restart stepper     |
+
+#### OUT
+Copy ACC to OUT register.
+
+| Step | ROM Address | ROM value (hex) | Controls                       | Meaning             |
+|------|-------------|-----------------|--------------------------------|---------------------|
+| T0   | 70          | 000408          | RAM_OE, IR_LOAD                | Fetch byte from RAM |
+| T1   | 71          | 000001          | PC_INC                         | Increment PC        |
+| T2   | 72          | 03E0C0          | ALU_S=F, M=1, ALU_OE, OUT_LOAD | OUT := ACC          |
+| T3   | 73          | 080000          | STEP_RST                       | restart stepper     |
+
+#### HLT
+Halt CPU. Here, last step action is not, like usually, STEP_RST, which would just restart stepper
+by zero. Here, we activate HALT line, which stops forwarding clock cycles to stepper.
+
+Only switch off and on again will restart CPU. It would be nice to add some gates to 
+make it possible to use RESET button to restart, but this is not done so far.
+
+| Step | ROM Address | ROM value (hex) | Controls        | Meaning             |
+|------|-------------|-----------------|-----------------|---------------------|
+| T0   | 78          | 000408          | RAM_OE, IR_LOAD | Fetch byte from RAM |
+| T1   | 79          | 000001          | PC_INC          | Increment PC        |
+| T2   | 7A          | 03E0C0          | HALT            | CPU stops           |
 
 ## References
 The code was created in heavy discussion with Gemini AI.
