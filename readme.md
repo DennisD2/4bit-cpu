@@ -68,7 +68,7 @@ Which means:
 STA/LDA:
 ```
 v2.0 raw
-15 30 80 12 20 80 E0 F
+15 30 80 12 20 80 E0 F0
 ```
 * 0x15 (LDI 5)
 * 0x30 0x80 (STA 0x80)
@@ -302,7 +302,7 @@ make it possible to use RESET button to restart, but this is not done so far.
 |------|-------------|-----------------|-----------------|---------------------|
 | T0   | 78          | 000408          | RAM_OE, IR_LOAD | Fetch byte from RAM |
 | T1   | 79          | 000001          | PC_INC          | Increment PC        |
-| T2   | 7A          | 03E0C0          | HALT            | CPU stops           |
+| T2   | 7A          | 100000          | HALT            | CPU stops           |
 
 #### STA
 
