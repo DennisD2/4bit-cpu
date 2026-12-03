@@ -43,11 +43,27 @@ Download file Digital.zip
 Code to be filled into RAM on startup of simulation is located in file
 [programm.hex](programm.hex).
 
-Simplest content to test:
+Simple content to test, an addition "3+4=7":
 ```
 v2.0 raw
-13 44 e0 f0
+13 44 E0 F0
 ```
+Which means:
+* 0x13 (LDI 3)
+* 0x44 (ADDI 4)
+* 0xE0 (OUT)
+* 0xF0 (HLT)
+
+Or a subtraction "8-5=3"
+```
+v2.0 raw
+18 53 E0 F0
+```
+Which means:
+* 0x18 (LDI 8)
+* 0x53 (SUBI 3)
+* 0xE0 (OUT)
+* 0xF0 (HLT)
 
 ## Details
 Elements of the complete system are organized in files. All files contain
@@ -216,7 +232,7 @@ control lines.
 
 #### ADDI x
 In step T3, a plus operation is done inside ALU. ALU_S = 9 is function code to do plus
-operation. ALU_M is/stays high, so we are in arithmetic mode.
+operation. We are in arithmetic mode.
 
 | Step | ROM Address | ROM value (hex) | Controls                      | Meaning             |
 |------|-------------|-----------------|-------------------------------|---------------------|
@@ -225,6 +241,22 @@ operation. ALU_M is/stays high, so we are in arithmetic mode.
 | T2   | 22          | 000120          | IR_OE, B_LOAD                 | B := x              |
 | T3   | 23          | 052090          | ALU_S=9, CN, ALU_OE, ACC_LOAD | ACC := ACC + B      |
 | T4   | 24          | 080000          | STEP_RST                      | restart stepper     |
+
+#### SUBI x
+In step T3, a minus operation is done inside ALU. ALU_S = 6 is function code to do plus
+operation. We are in arithmetic mode.
+
+| Step | ROM Address | ROM value (hex) | Controls                      | Meaning             |
+|------|-------------|-----------------|-------------------------------|---------------------|
+| T0   | 20          | 000408          | RAM_OE, IR_LOAD               | Fetch byte from RAM |
+| T1   | 21          | 000001          | PC_INC                        | Increment PC        |
+| T2   | 22          | 000120          | IR_OE, B_LOAD                 | B := x              |
+| T3   | 23          | 00C090          | ALU_S=6, CN, ALU_M=0, ALU_CN=0, ALU_OE=1, ACC_LOAD | ACC := ACC + B      |
+| T4   | 24          | 080000          | STEP_RST                      | restart stepper     |
+
+(SUBI x in Zeile 0x28, Takt T3 = 0x0C090: ALU_S = 6 (0x0C000), 
+ALU_M = 0, ALU_CN = 0, ALU_OE = 1 (0x80), 
+ACC_LOAD = 1 (0x10) → berechnet ACC - x mit 74181 ALU!)
 
 #### OUT
 Copy ACC to OUT register.
