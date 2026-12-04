@@ -72,6 +72,11 @@ The following subsections contain simple programs to test.
 Code can be filled into RAM on startup of simulation. Code is located in file
 [programm.hex](programm.hex).
 
+Run CPU by manually provide clock cycles clicking on the "CLOCK"
+input (2 clicks mean a full clock cycle).
+Or set some clock frequency for clock input, e.g. 5 Hz or
+100 Hz.
+
 ### Addition "3+4=7":
 ```
 v2.0 raw
