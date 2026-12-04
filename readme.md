@@ -87,7 +87,7 @@ Which means:
 0x07: 0xF0        HLT
 ```
 
-### JMP / JZ:
+### JZ / JMP
 ```
 v2.0 raw
 15 E0 51 70 08 60 01 E0 F0
@@ -98,9 +98,26 @@ which translates to:
 0x01:   0xE0        OUT           ; start of loop
 0x02:   0x51        SUBI  1       ; loop counter decrement
 0x03:   0x70 0x08   JZ    0x08    ; We are finished
-0x05:   0x60 0x01   JMP   0x01    ; jump bac to start of loop
+0x05:   0x60 0x01   JMP   0x01    ; jump back to start of loop
 0x07:   0xE0        OUT
 0x08:   0xF0        HLT
+```
+
+### JC / JMP
+```
+v2.0 raw
+11 E0 43 80 09 60 01 1F E0 F0
+```
+which translates to:
+```
+0x00:   0x11        LDI   1
+0x01:   0xE0        OUT           ; start of loop
+0x02:   0x43        ADDI  3       ; loop counter decrement
+0x03:   0x80 0x09   JC    0x09    ; We are finished
+0x05:   0x60 0x01   JMP   0x01    ; jump back to start of loop
+0x07:   0x1F        LDI   0xF     ; (dummy op to make sure JMP/JC wrere executed)
+0x08:   0xE0        OUT
+0x09:   0xF0        HLT
 ```
 
 ## Details
@@ -240,7 +257,7 @@ In following table:
 | 5x     | SUBI x    | Subtract immediatedly value x from ACC |
 | 6x     | JMP adr   | Jump to adr                            |
 | 7x     | JZ adr    | Jump to adr, if zero flag is set       |
-| 8x     |           |                                        |
+| 8x     | JC adr    | Jump to adr, if zero flag is set       |
 | 9x     |           |                                        |
 | Ax     |           |                                        |
 | Bx     |           |                                        |
