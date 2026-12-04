@@ -191,6 +191,10 @@ Output signals are 4-bit result value ALU_OUT. Also, a carry flag signal ALU_CAR
 a signal ALU_ZERO if value in A is zero. For demonstrational purpose, we also
 expose 4-bit values A and B.
 
+74181 has strange interpretation of its ZERO pin. So, a different approach was used inside ALU
+schematics to get the correct value "A=0". In fact, a 4 input NOR gate 7425 was used, connected
+to A1..A3.
+
 ![alu.png](doc/alu.png)
 
 ### RAM
@@ -367,9 +371,6 @@ CPU cycle, code at location adr is being executed.
 We use additional control line COND_JZ, which means "we want to test zero flag of ALU".
 Zero flag of ALU is provided at ALU output pin ALU_ZERO.
 
-74181 has strange interpretation of its ZERO pin. So, a different approach was used inside ALU
-schematics to get the correct value "A=0". In fact, a 4 input NOR gate was used, connected
-to A1..A3.
 
 | Step | ROM Address | ROM value (hex) | Controls                      | Meaning                                                              |
 |------|-------------|-----------------|-------------------------------|----------------------------------------------------------------------|
