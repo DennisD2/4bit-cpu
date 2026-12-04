@@ -43,7 +43,9 @@ Download file Digital.zip
 Code to be filled into RAM on startup of simulation is located in file
 [programm.hex](programm.hex).
 
-Simple content to test, an addition "3+4=7":
+Simple content to test.
+
+### Addition "3+4=7":
 ```
 v2.0 raw
 13 44 E0 F0
@@ -54,7 +56,7 @@ Which means:
 * 0xE0 (OUT)
 * 0xF0 (HLT)
 
-Or a subtraction "8-5=3"
+### Subtraction "8-5=3"
 ```
 v2.0 raw
 18 53 E0 F0
@@ -65,32 +67,35 @@ Which means:
 * 0xE0 (OUT)
 * 0xF0 (HLT)
 
-STA/LDA:
+### STA/LDA:
 ```
 v2.0 raw
 15 30 80 12 20 80 E0 F0
 ```
-* 0x15 (LDI 5)
-* 0x30 0x80 (STA 0x80)
-* 0x12 (LDI 2)
-* 0x20 0x80 (LDA 0x80)
-* 0xE0 (OUT)
-* 0xF0 (HLT)
 
-JMP / JZ:
+```
+0x00: 0x15        LDI   5
+0x01: 0x30 0x80   STA   0x80
+0x03: 0x12        LDI   2
+0x04: 0x20 0x80   LDA   0x80
+0x06: 0xE0        OUT
+0x07: 0xF0        HLT
+```
+
+### JMP / JZ:
 ```
 v2.0 raw
 15 E0 51 70 08 60 01 E0 F0
 ```
 which translates to:
 ```
-* 0x00:   0x15        LDI   5
-* 0x01:   0xE0        OUT
-* 0x02:   0x51        SUBI  1
-* 0x03:   0x70 0x08   JZ    0x08
-* 0x05:   0x60 0x01   JMP   0x01
-* 0x07:   0xE0        OUT
-* 0x08:   0xF0        HLT
+0x00:   0x15        LDI   5
+0x01:   0xE0        OUT
+0x02:   0x51        SUBI  1
+0x03:   0x70 0x08   JZ    0x08
+0x05:   0x60 0x01   JMP   0x01
+0x07:   0xE0        OUT
+0x08:   0xF0        HLT
 ```
 
 ## Details
@@ -321,8 +326,28 @@ make it possible to use RESET button to restart, but this is not done so far.
 | T2   | 7A          | 100000          | HALT            | CPU stops           |
 
 #### STA
+MAR: memory address register. Teil der RAM Schaltung.
+
+| Step | ROM Address | ROM value (hex) | Controls                                 | Meaning                                |
+|------|-------------|-----------------|------------------------------------------|----------------------------------------|
+| T0   | 18          | 000408          | RAM_OE, IR_LOAD                          | Fetch byte from RAM                    |
+| T1   | 19          | 000001          | PC_INC                                   | Increment PC                           |
+| T2   | 1A          | 000404          | RAM_OE, MAR_LOAD                         | MAR := [PC]; lade Adresswert ins MAR   |
+| T3   | 1B          | 000001          | PC_INC                                   | Increment PC                           |
+| T4   | 1C          | 001610          | ADDR_SEL=1, RAM_WE, ALU_S=F, ALU_M=1,ALU_OE=1 | [MAR] := ACC, Schreibe von ACC über DBUS ins RAM |
+| T5   | 1D          | 080000          | STEP_RST                                 | restart stepper                        |
 
 #### LDA
+MAR: memory address register. Teil der RAM Schaltung.
+
+| Step | ROM Address | ROM value (hex) | Controls                                 | Meaning                                |
+|------|-------------|-----------------|------------------------------------------|----------------------------------------|
+| T0   | 10          | 000408          | RAM_OE, IR_LOAD                          | Fetch byte from RAM                    |
+| T1   | 11          | 000001          | PC_INC                                   | Increment PC                           |
+| T2   | 12          | 000404          | RAM_OE, MAR_LOAD                         | MAR := [PC]; lade Adresswert ins MAR   |
+| T3   | 13          | 000001          | PC_INC                                   | Increment PC                           |
+| T4   | 14          | 001610          | ADDR_SEL=1, RAM_OE, RAM_BUS_OE, ACC_LOAD | ACC := [MAR], Kopiere von RAM nach ACC |
+| T5   | 15          | 080000          | STEP_RST                                 | restart stepper                        |
 
 #### JMP
 
