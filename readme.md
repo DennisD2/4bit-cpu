@@ -339,7 +339,7 @@ MAR: memory address register. Teil der RAM Schaltung.
 | T1   | 19          | 000001          | PC_INC                                   | Increment PC                           |
 | T2   | 1A          | 000404          | RAM_OE, MAR_LOAD                         | MAR := [PC]; lade Adresswert ins MAR   |
 | T3   | 1B          | 000001          | PC_INC                                   | Increment PC                           |
-| T4   | 1C          | 001610          | ADDR_SEL=1, RAM_WE, ALU_S=F, ALU_M=1,ALU_OE=1 | [MAR] := ACC, Schreibe von ACC über DBUS ins RAM |
+| T4   | 1C          | 03F880          | ADDR_SEL=1, RAM_WE, ALU_S=F, ALU_M=1,ALU_OE=1 | [MAR] := ACC, Schreibe von ACC über DBUS ins RAM |
 | T5   | 1D          | 080000          | STEP_RST                                 | restart stepper                        |
 
 #### LDA
