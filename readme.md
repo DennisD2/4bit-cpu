@@ -4,7 +4,7 @@ So, it is even a simple 4-bit computer.
 
 The complete design can run inside digital design tool "Digital", which
 also can run a simulation of designed circuits.
-There you can single-step though microcode, see what is happening in
+There you can single-step through microcode, see what is happening in
 various registers and other fancy things.
 
 ![complete.png](doc/complete.png)
@@ -16,7 +16,7 @@ various registers and other fancy things.
 * Microcode ROM 16 instructions (128 x 25-bit)
   * 16 instruction, 8 steps per instruction, so 128 lines
   * per line 25 bits to control the hardware
-* Microcode Stepper 8 steps based on 74138
+* Microcode Stepper 8 steps based on 74161
 * 74181 ALU (registers ACC,B)
 * PC program counter register
 * IR instruction register
@@ -57,7 +57,7 @@ In following table:
 | 5x     | SUBI x    | Subtract immediatedly value x from ACC |
 | 6x     | JMP adr   | Jump to adr                            |
 | 7x     | JZ adr    | Jump to adr, if zero flag is set       |
-| 8x     | JC adr    | Jump to adr, if zero flag is set       |
+| 8x     | JC adr    | Jump to adr, if carry flag is set      |
 | 9x     |           |                                        |
 | Ax     |           |                                        |
 | Bx     |           |                                        |
@@ -181,6 +181,7 @@ CPU-related files:
 * [OUT output register](OUT_4bit.dig)
 * [IN input port/register](IN.dig)
 * [Address MUX](address-mux.dig)
+* [CPU Flags](cpu-flags.dig)
 
 Peripheral-related files:
 * [RAM](RAM_256x8.dig)
@@ -208,7 +209,7 @@ Opcode value (from IR) to create a 7-bit address into microcode
 ROM. This ROM has 128 lines with 25-bit per line.
 
 These lines are control lines for various hardware sections. Like
-/RAM_OE which is output enable signal for RAM.
+RAM_OE which is output enable signal for RAM.
 
 ![cpu-microcode.png](doc/cpu-microcode.png)
 
@@ -228,7 +229,7 @@ Output PC_ADDR delivers current 8-bit address. This value is used by RAM.
 ![pc.png](doc/pc.png)
 
 ### IR
-IR is an 8-bit register, created from 2 74173 latches. By definition
+IR is an 8-bit register, created from two 74173 latches. By definition
 upper nibble is opcode, lower nibble is (can be) an operand, for immediate
 opcodes.
 
@@ -248,7 +249,7 @@ values coming in from DBUS_IN in two 4-bit latches 74173. With signals
 /ACC_LOAD and /B_LOAD we can control which register is loaded from bus.
 
 74181 allows a logical and an arithmetic mode. This is controlled by input signal
-ALU_M. It can execute 6 different functions s on A and B. The selection of function
+ALU_M. It can execute 16 different functions s on A and B. The selection of function
 is done by 4-bit input signal ALU_S. There is also a signal ALU_CN to enter a carry flag value
 (for operations larger than 4-bit) and an output enable driver 74125 with signal 
 /ALU_OE.
@@ -277,7 +278,8 @@ The CPU flag register is used for opcodes JZ and JC.
 ### RAM
 RAM offers 256 lines (addresses) with 8-bit data. Address can be loaded from
 DATA_IN or from PC_ADDR, based on ADD_SEL value. Two latches 74173 keep address
-if loaded from DATA_IN. The selection is realized with 2 x 74157 Quad 2:1 multiplexers.
+if loaded from DATA_IN, this 8-bit registeris called MAR, memory address
+register. The selection is realized with 2 x 74157 Quad 2:1 multiplexers.
 
 RAM value read is provided 8-bit wide at output RAM_OUT, controlled by RAM_OE.
 
