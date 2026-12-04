@@ -120,6 +120,22 @@ which translates to:
 0x09:   0xF0        HLT
 ```
 
+### IN / OUT
+While OUT is already used in all examples above, IN is new.
+IN reads from input port into register ACC.
+It uses internally input register IN.
+
+```
+v2.0 raw
+D0 E0 60 00
+```
+which translates to:
+```
+0x00: 0xD0          IN
+0x01: 0xE0          OUT
+0x02: 0x60 0x00     JMP   0x00
+```
+
 ## Details
 Elements of the complete system are organized in files. All files contain
 some schematics, which forms a part of CPU or peripheral RAM.
@@ -231,6 +247,12 @@ from data bus DBUS_IN.
 
 ![out.png](doc/out.png)
 
+### IN Register
+74173 latch offers 4 input pins IN1-IN3. 
+Signal /IN_OE controls putting the 4 bit value onto data bus.
+
+![in.png](doc/in.png)
+
 ## Address MUX
 To allow commands that read and write from/to RAM.
 output address value is either a 8-bit value from RAM_OUT
@@ -262,7 +284,7 @@ In following table:
 | Ax     |           |                                        |
 | Bx     |           |                                        |
 | Cx     |           |                                        |
-| Dx     |           |                                        |
+| Dx     | IN        | Copy value of input bits to ACC        |
 | E0     | OUT       | copy value of ACC to OUT register      |
 | F0     | HALT      | Halt CPU, stops any execution          |
 
@@ -336,6 +358,16 @@ Copy ACC to OUT register.
 | T2   | 72          | 03E0C0          | ALU_S=F, M=1, ALU_OE, OUT_LOAD | OUT := ACC          |
 | T3   | 73          | 080000          | STEP_RST                       | restart stepper     |
 
+#### IN
+Reads from input port into ACC.
+
+| Step | ROM Address | ROM value (hex) | Controls             | Meaning             |
+|------|-------------|-----------------|----------------------|---------------------|
+| T0   | 68          | 000408          | RAM_OE, IR_LOAD      | Fetch byte from RAM |
+| T1   | 69          | 000001          | PC_INC               | Increment PC        |
+| T2   | 6A          | 0x1000010       | ACC_LOAD=1, /IN_OE=1 | ACC := IN           |
+| T3   | 6B          | 080000          | STEP_RST             | restart stepper     |
+
 #### HLT
 Halt CPU. Here, last step action is not, like usually, STEP_RST, which would just restart stepper
 by zero. Here, we activate HALT line, which stops forwarding clock cycles to stepper.
@@ -406,7 +438,6 @@ Zero flag of ALU is provided at ALU output pin ALU_CARRY.
 | T2   | 3A          | 800401          | COND_JC=1, RAM_OE=1, PC_INC=1 | if carry flag is set, then PC := [RAM], load address from RAM into PC |
 | T3   | 3B          | 080000          | STEP_RST                      | restart stepper                                                      |
 
-#### IN
 
 ## References
 The code was created in heavy discussion with Gemini AI.
