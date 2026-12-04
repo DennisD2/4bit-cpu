@@ -355,8 +355,31 @@ MAR: memory address register. Teil der RAM Schaltung.
 | T5   | 15          | 080000          | STEP_RST                                 | restart stepper                        |
 
 #### JMP
+"JMP adr" will read jump adress from ram and set PC to that value. In next
+CPU cycle, code at location adr is being executed.
+
+| Step | ROM Address | ROM value (hex) | Controls           | Meaning                                    |
+|------|-------------|-----------------|--------------------|--------------------------------------------|
+| T0   | 30          | 000408          | RAM_OE, IR_LOAD    | Fetch byte from RAM                        |
+| T1   | 31          | 000001          | PC_INC             | Increment PC                               |
+| T2   | 32          | 000402          | RAM_OE=1,PC_LOAD=1 | PC := [RAM], load address from RAM into PC |
+| T3   | 33          | 080000          | STEP_RST           | restart stepper                            |
 
 #### JZ
+We use additional control line COND_JZ, which means "we want to test zero flag of ALU".
+Zero flag of ALU is provided at ALU output pin ALU_ZERO.
+
+74181 has strange interpretation of its ZERO pin. So, a different approach was used inside ALU
+schematics to get the correct value "A=0". In fact, a 4 input NOR gate was used, connected
+to A1..A3.
+
+| Step | ROM Address | ROM value (hex) | Controls                      | Meaning                                                              |
+|------|-------------|-----------------|-------------------------------|----------------------------------------------------------------------|
+| T0   | 38          | 000408          | RAM_OE, IR_LOAD               | Fetch byte from RAM                                                  |
+| T1   | 39          | 000001          | PC_INC                        | Increment PC                                                         |
+| T2   | 3A          | 400401          | COND_JZ=1, RAM_OE=1, PC_INC=1 | if zero flag is set, then PC := [RAM], load address from RAM into PC |
+| T3   | 3B          | 080000          | STEP_RST                      | restart stepper                                                      |
+
 
 ## References
 The code was created in heavy discussion with Gemini AI.
