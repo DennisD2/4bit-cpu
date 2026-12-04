@@ -263,6 +263,17 @@ to A1..A3.
 
 ![alu.png](doc/alu.png)
 
+### CPU Flag register
+For ZERO (ACC is 0) and CARRY, we keep a flag register, created from a
+7474 Dual FlipFlop.
+Updating of flag values is controlled by control line FLAGS_LOAD. 
+Input signals are ALU_ZERO and ALU_CARRY. 
+Output signals are CARRY_FLAG and ZERO_FLAG.
+
+The CPU flag register is used for opcodes JZ and JC.
+
+![cpu-flags.png](doc/cpu-flags.png)
+
 ### RAM
 RAM offers 256 lines (addresses) with 8-bit data. Address can be loaded from
 DATA_IN or from PC_ADDR, based on ADD_SEL value. Two latches 74173 keep address
