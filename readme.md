@@ -16,9 +16,9 @@ various registers and other fancy things.
 * Microcode ROM 16 instructions (128 x 24-bit)
   * 16 instruction, 8 steps per instruction, so 128 lines
   * per line 24-bits to control the hardware
-* Microcode Stepper 7 steps based on 74138
+* Microcode Stepper 8 steps based on 74138
 * 74181 ALU (registers ACC,B)
-* PC program counter
+* PC program counter register
 * IR instruction register
 * OUT output register
 
@@ -40,10 +40,10 @@ Download file Digital.zip
 ```
 
 ## Code for the 4-bit CPU
-Code to be filled into RAM on startup of simulation is located in file
+Code can be filled into RAM on startup of simulation. Code is located in file
 [programm.hex](programm.hex).
 
-Simple content to test.
+The following subsections contain simple programs to test.
 
 ### Addition "3+4=7":
 ```
@@ -130,16 +130,14 @@ A 74161 4-bit counter is driven by CLK signal. By allowing 8 steps
 per Opcode, 8 clock periods are required in worst case to execute an Opcode.
 
 Because we need only 3 bits of the four provided by 74161 to have a 
-counter 0..7, only 3 lines go from the counter to the 74138 3-to-8
-Demultiplexer. For demonstrational purpose, all output lines are provided
-as output signals. The CPU itself does not use these outputs, it uses
-the 3 bit bus output STEP8. A HEX display shows current step value.
+counter 0..7, only 3 bits go to output STEP8. 
+A HEX display shows current step value.
 
 ![cpu-stepper.png](doc/cpu-stepper.png)
 
 ### CPU Microcode
 
-The microcode uses 3 bit signal STEP8 from CPU Stepper and
+The microcode uses 4 bit signal STEP8 from CPU Stepper  and
 Opcode value (from IR) to create a 7-bit address into microcode
 ROM. This ROM has 128 lines with 24-bit per line.
 
@@ -189,8 +187,8 @@ is done by 4-bit input signal ALU_S. There is also a signal ALU_CN to enter a ca
 (for operations larger than 4-bit) and an output enable driver 74125 with signal 
 /ALU_OE.
 
-Output signals are 4-bit result value ALU_OUT. Also a carry flag signal,
-a signal ALU_ZERO if result in A is zero. For demonstrational purpose, we also
+Output signals are 4-bit result value ALU_OUT. Also, a carry flag signal ALU_CARRY,
+a signal ALU_ZERO if value in A is zero. For demonstrational purpose, we also
 expose 4-bit values A and B.
 
 ![alu.png](doc/alu.png)
@@ -380,6 +378,10 @@ to A1..A3.
 | T2   | 3A          | 400401          | COND_JZ=1, RAM_OE=1, PC_INC=1 | if zero flag is set, then PC := [RAM], load address from RAM into PC |
 | T3   | 3B          | 080000          | STEP_RST                      | restart stepper                                                      |
 
+#### JC
+We use additional control line COND_CN, which means "we want to test carry flag of ALU".
+Zero flag of ALU is provided at ALU output pin ALU_CARRY.
+#### IN
 
 ## References
 The code was created in heavy discussion with Gemini AI.

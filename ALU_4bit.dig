@@ -383,6 +383,17 @@
       <elementAttributes/>
       <pos x="1460" y="1160"/>
     </visualElement>
+    <visualElement>
+      <elementName>Text</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Description</string>
+          <string>A=ZERO
+DETECTOR</string>
+        </entry>
+      </elementAttributes>
+      <pos x="1480" y="960"/>
+    </visualElement>
   </visualElements>
   <wires>
     <wire>

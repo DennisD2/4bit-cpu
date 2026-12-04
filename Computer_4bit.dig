@@ -963,6 +963,46 @@ and puts it to DBUS</string>
       </elementAttributes>
       <pos x="640" y="1680"/>
     </visualElement>
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="3"/>
+        </entry>
+      </elementAttributes>
+      <pos x="200" y="1740"/>
+    </visualElement>
+    <visualElement>
+      <elementName>LED</elementName>
+      <elementAttributes>
+        <entry>
+          <string>rotation</string>
+          <rotation rotation="3"/>
+        </entry>
+      </elementAttributes>
+      <pos x="240" y="1740"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Text</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Description</string>
+          <string>CARRY</string>
+        </entry>
+      </elementAttributes>
+      <pos x="140" y="1780"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Text</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Description</string>
+          <string>ZERO</string>
+        </entry>
+      </elementAttributes>
+      <pos x="240" y="1780"/>
+    </visualElement>
   </visualElements>
   <wires>
     <wire>
@@ -1266,7 +1306,7 @@ and puts it to DBUS</string>
       <p2 x="960" y="1080"/>
     </wire>
     <wire>
-      <p1 x="220" y="1720"/>
+      <p1 x="200" y="1720"/>
       <p2 x="300" y="1720"/>
     </wire>
     <wire>
@@ -1471,11 +1511,15 @@ and puts it to DBUS</string>
     </wire>
     <wire>
       <p1 x="180" y="1640"/>
-      <p2 x="300" y="1640"/>
+      <p2 x="240" y="1640"/>
     </wire>
     <wire>
       <p1 x="0" y="1640"/>
       <p2 x="20" y="1640"/>
+    </wire>
+    <wire>
+      <p1 x="240" y="1640"/>
+      <p2 x="300" y="1640"/>
     </wire>
     <wire>
       <p1 x="940" y="1000"/>
@@ -1607,7 +1651,7 @@ and puts it to DBUS</string>
     </wire>
     <wire>
       <p1 x="180" y="1660"/>
-      <p2 x="220" y="1660"/>
+      <p2 x="200" y="1660"/>
     </wire>
     <wire>
       <p1 x="460" y="1660"/>
@@ -1894,6 +1938,14 @@ and puts it to DBUS</string>
       <p2 x="1220" y="380"/>
     </wire>
     <wire>
+      <p1 x="200" y="1660"/>
+      <p2 x="200" y="1720"/>
+    </wire>
+    <wire>
+      <p1 x="200" y="1720"/>
+      <p2 x="200" y="1740"/>
+    </wire>
+    <wire>
       <p1 x="1480" y="1500"/>
       <p2 x="1480" y="1540"/>
     </wire>
@@ -1946,10 +1998,6 @@ and puts it to DBUS</string>
       <p2 x="220" y="920"/>
     </wire>
     <wire>
-      <p1 x="220" y="1660"/>
-      <p2 x="220" y="1720"/>
-    </wire>
-    <wire>
       <p1 x="220" y="1420"/>
       <p2 x="220" y="1500"/>
     </wire>
@@ -1996,6 +2044,10 @@ and puts it to DBUS</string>
     <wire>
       <p1 x="880" y="260"/>
       <p2 x="880" y="340"/>
+    </wire>
+    <wire>
+      <p1 x="240" y="1640"/>
+      <p2 x="240" y="1740"/>
     </wire>
     <wire>
       <p1 x="500" y="660"/>
