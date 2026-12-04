@@ -205,7 +205,7 @@ A HEX display shows current step value.
 
 The microcode uses 4 bit signal STEP8 from CPU Stepper  and
 Opcode value (from IR) to create a 7-bit address into microcode
-ROM. This ROM has 128 lines with 24-bit per line.
+ROM. This ROM has 128 lines with 25-bit per line.
 
 These lines are control lines for various hardware sections. Like
 /RAM_OE which is output enable signal for RAM.
@@ -216,7 +216,7 @@ Digital allows to define ROM content, which is part of ROM object settings.
 
 The address created is 4-bits from opcode, coming from IR. This is leading
 part of address. The lower 3 bits are STEP8 signal from stepper. So we 
-have 8 words (of 24-bit length) to do everything required for some Opcode.
+have 8 words (of 25-bit length) to do everything required for some Opcode.
 
 ### PC
 PC is 8-bit wide, created from two 4-bit latches 74161. 
