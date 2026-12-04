@@ -371,7 +371,6 @@ CPU cycle, code at location adr is being executed.
 We use additional control line COND_JZ, which means "we want to test zero flag of ALU".
 Zero flag of ALU is provided at ALU output pin ALU_ZERO.
 
-
 | Step | ROM Address | ROM value (hex) | Controls                      | Meaning                                                              |
 |------|-------------|-----------------|-------------------------------|----------------------------------------------------------------------|
 | T0   | 38          | 000408          | RAM_OE, IR_LOAD               | Fetch byte from RAM                                                  |
@@ -382,6 +381,14 @@ Zero flag of ALU is provided at ALU output pin ALU_ZERO.
 #### JC
 We use additional control line COND_CN, which means "we want to test carry flag of ALU".
 Zero flag of ALU is provided at ALU output pin ALU_CARRY.
+
+| Step | ROM Address | ROM value (hex) | Controls                      | Meaning                                                              |
+|------|-------------|-----------------|-------------------------------|----------------------------------------------------------------------|
+| T0   | 38          | 000408          | RAM_OE, IR_LOAD               | Fetch byte from RAM                                                  |
+| T1   | 39          | 000001          | PC_INC                        | Increment PC                                                         |
+| T2   | 3A          | 800401          | COND_JC=1, RAM_OE=1, PC_INC=1 | if carry flag is set, then PC := [RAM], load address from RAM into PC |
+| T3   | 3B          | 080000          | STEP_RST                      | restart stepper                                                      |
+
 #### IN
 
 ## References
