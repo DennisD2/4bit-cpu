@@ -13,14 +13,15 @@ various registers and other fancy things.
 #### CPU
 * 4-bit data bus
 * 8-bit address bus, to address up to 256 memory locations
-* Microcode ROM 16 instructions (128 x 24-bit)
+* Microcode ROM 16 instructions (128 x 25-bit)
   * 16 instruction, 8 steps per instruction, so 128 lines
-  * per line 24-bits to control the hardware
+  * per line 25 bits to control the hardware
 * Microcode Stepper 8 steps based on 74138
 * 74181 ALU (registers ACC,B)
 * PC program counter register
 * IR instruction register
 * OUT output register
+* IN input port/register
 
 #### RAM
 * 256x8-bit RAM
@@ -39,11 +40,37 @@ Download file Digital.zip
  java -jar Digital.jar 
 ```
 
+## Opcodes
+An opcode has width 4 bits. So we can have 16 different opcodes.
+
+In following table:
+* x means a 4-bit value [0 .. 0xF]
+* adr means an 8-bit memory address [0 .. 0xFF]
+
+| OpCode | Mnemnonic | Meaning                                |
+|--------|-----------|----------------------------------------|
+| 0x     | NOP       | No Operation                           |
+| 1x     | LDI x     | Load immediatedly value x to ACC       |
+| 2x     | LDA adr   | Read from RAM address adr to ACC       |
+| 3x     | STA adr   | Store ACC to RAM address adr           |
+| 4x     | ADDI x    | Add immediatedly value x to ACC        |
+| 5x     | SUBI x    | Subtract immediatedly value x from ACC |
+| 6x     | JMP adr   | Jump to adr                            |
+| 7x     | JZ adr    | Jump to adr, if zero flag is set       |
+| 8x     | JC adr    | Jump to adr, if zero flag is set       |
+| 9x     |           |                                        |
+| Ax     |           |                                        |
+| Bx     |           |                                        |
+| Cx     |           |                                        |
+| Dx     | IN        | Copy value of input bits to ACC        |
+| E0     | OUT       | copy value of ACC to OUT register      |
+| F0     | HALT      | Halt CPU, stops any execution          |
+
+The following subsections contain simple programs to test.
+
 ## Code for the 4-bit CPU
 Code can be filled into RAM on startup of simulation. Code is located in file
 [programm.hex](programm.hex).
-
-The following subsections contain simple programs to test.
 
 ### Addition "3+4=7":
 ```
@@ -147,6 +174,7 @@ CPU-related files:
 * [Instruction register](IR.dig)
 * [ALU](ALU_4bit.dig)
 * [OUT output register](OUT_4bit.dig)
+* [IN input port/register](IN.dig)
 * [Address MUX](address-mux.dig)
 
 Peripheral-related files:
@@ -261,35 +289,7 @@ zero.
 
 ![address-mux.png](doc/address-mux.png)
 
-
-## Opcodes
-An opcode has width 4 bits. So we can have 16 different opcodes.
-
-In following table:
-* x means a 4-bit value [0 .. 0xF]
-* adr means an 8-bit memory address [0 .. 0xFF]
-
-| OpCode | Mnemnonic | Meaning                                |
-|--------|-----------|----------------------------------------|
-| 0x     | NOP       | No Operation                           |
-| 1x     | LDI x     | Load immediatedly value x to ACC       |
-| 2x     | LDA adr   | Read from RAM address adr to ACC       |
-| 3x     | STA adr   | Store ACC to RAM address adr           |
-| 4x     | ADDI x    | Add immediatedly value x to ACC        |
-| 5x     | SUBI x    | Subtract immediatedly value x from ACC |
-| 6x     | JMP adr   | Jump to adr                            |
-| 7x     | JZ adr    | Jump to adr, if zero flag is set       |
-| 8x     | JC adr    | Jump to adr, if zero flag is set       |
-| 9x     |           |                                        |
-| Ax     |           |                                        |
-| Bx     |           |                                        |
-| Cx     |           |                                        |
-| Dx     | IN        | Copy value of input bits to ACC        |
-| E0     | OUT       | copy value of ACC to OUT register      |
-| F0     | HALT      | Halt CPU, stops any execution          |
-
 ### Microcode for different opcodes
-
 Opcodes are executed in microcode steps. Three steps are usually always the same:
 T0, T1 and the last step, called Tn:
 
@@ -381,7 +381,7 @@ make it possible to use RESET button to restart, but this is not done so far.
 | T1   | 79          | 000001          | PC_INC          | Increment PC        |
 | T2   | 7A          | 100000          | HALT            | CPU stops           |
 
-#### STA
+#### STA adr
 MAR: memory address register. Teil der RAM Schaltung.
 
 | Step | ROM Address | ROM value (hex) | Controls                                 | Meaning                                |
@@ -393,7 +393,7 @@ MAR: memory address register. Teil der RAM Schaltung.
 | T4   | 1C          | 03F880          | ADDR_SEL=1, RAM_WE, ALU_S=F, ALU_M=1,ALU_OE=1 | [MAR] := ACC, Schreibe von ACC über DBUS ins RAM |
 | T5   | 1D          | 080000          | STEP_RST                                 | restart stepper                        |
 
-#### LDA
+#### LDA adr
 MAR: memory address register. Teil der RAM Schaltung.
 
 | Step | ROM Address | ROM value (hex) | Controls                                 | Meaning                                |
@@ -405,7 +405,7 @@ MAR: memory address register. Teil der RAM Schaltung.
 | T4   | 14          | 001610          | ADDR_SEL=1, RAM_OE, RAM_BUS_OE, ACC_LOAD | ACC := [MAR], Kopiere von RAM nach ACC |
 | T5   | 15          | 080000          | STEP_RST                                 | restart stepper                        |
 
-#### JMP
+#### JMP adr
 "JMP adr" will read jump adress from ram and set PC to that value. In next
 CPU cycle, code at location adr is being executed.
 
@@ -416,7 +416,7 @@ CPU cycle, code at location adr is being executed.
 | T2   | 32          | 000402          | RAM_OE=1,PC_LOAD=1 | PC := [RAM], load address from RAM into PC |
 | T3   | 33          | 080000          | STEP_RST           | restart stepper                            |
 
-#### JZ
+#### JZ adr
 We use additional control line COND_JZ, which means "we want to test zero flag of ALU".
 Zero flag of ALU is provided at ALU output pin ALU_ZERO.
 
@@ -427,7 +427,7 @@ Zero flag of ALU is provided at ALU output pin ALU_ZERO.
 | T2   | 3A          | 400401          | COND_JZ=1, RAM_OE=1, PC_INC=1 | if zero flag is set, then PC := [RAM], load address from RAM into PC |
 | T3   | 3B          | 080000          | STEP_RST                      | restart stepper                                                      |
 
-#### JC
+#### JC adr
 We use additional control line COND_CN, which means "we want to test carry flag of ALU".
 Zero flag of ALU is provided at ALU output pin ALU_CARRY.
 
