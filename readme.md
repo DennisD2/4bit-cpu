@@ -168,6 +168,22 @@ which translates to:
 0x02: 0x60 0x00     JMP   0x00
 ```
 
+### OUT8
+Write 8 bit value from ACC and Register B content to OUT8 port.
+
+```
+v2.0 raw
+13 90 15 A0 F0
+```
+which translates to:
+```
+0x00: 0x13          LDI   13
+0x01: 0x90          MOV   B,A
+0x02: 0x15          LDI   15
+0x03: 0xA0          OUT8
+0x04: 0xF0          HLT
+```
+
 ## Details
 Elements of the complete system are organized in files. All files contain
 some schematics, which forms a part of CPU or peripheral RAM.
@@ -302,6 +318,15 @@ from data bus DBUS_IN.
 Signal /IN_OE controls putting the 4 bit value onto data bus.
 
 ![in.png](doc/in.png)
+
+### OUT8 Register
+Two 74173 latches offer 8 output pins, a complete byte.
+
+Signal /OUT8_LOAD controls copying ACC as HI nibble and B as LO nibble
+into OUT8 register.
+
+![out8.png](doc/out8.png)
+
 
 ## Address MUX
 To allow commands that read and write from/to RAM.
@@ -466,6 +491,15 @@ Copy A value to B.
 | T2   | 4A          | 03E0A0          | LOAD_B, ACC_OE  | B := A              |
 | T3   | 4B          | 080000          | STEP_RST        | restart stepper     |
 
+#### OUT8
+Copy ACC and B as HI- and LO-nibble to OUT8 port, result is 8-bit wide.
+
+| Step | ROM Address | ROM value (hex) | Controls        | Meaning             |
+|------|-------------|-----------------|-----------------|---------------------|
+| T0   | 50          | 000408          | RAM_OE, IR_LOAD | Fetch byte from RAM |
+| T1   | 51          | 000001          | PC_INC          | Increment PC        |
+| T2   | 52          | 2000000         | OUT8_LOAD       | OUT8 := ACC<<4|B    |
+| T3   | 53          | 080000          | STEP_RST        | restart stepper     |
 
 ## References
 The code was created in heavy discussion with Gemini AI.
