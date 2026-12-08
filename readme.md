@@ -178,10 +178,10 @@ which translates to (some not very useful test code):
 ```
 0x00: 0x15          LDI   5
 0x01: 0x90          MOV   B,A     ; (in simulation, we see B becoming A)
-0x00: 0x10          LDI   0     
-0x01: 0x45          ADDI  5       ; (this overwrites B-value just copied)
-0x08:   0xE0        OUT
-0x09:   0xF0        HLT
+0x02: 0x10          LDI   0     
+0x03: 0x45          ADDI  5       ; (this overwrites B-value just copied)
+0x04: 0xE0          OUT
+0x05: 0xF0          HLT
 ```
 
 ### OUT8
