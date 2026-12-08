@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <circuit>
   <version>2</version>
-  <attributes/>
+  <attributes>
+    <entry>
+      <string>romContent</string>
+      <romList>
+        <roms/>
+      </romList>
+    </entry>
+    <entry>
+      <string>Width</string>
+      <int>8</int>
+    </entry>
+  </attributes>
   <visualElements>
     <visualElement>
       <elementName>7490.dig</elementName>
@@ -28,7 +39,7 @@
       <elementAttributes>
         <entry>
           <string>Label</string>
-          <string>CLR</string>
+          <string>/CLR</string>
         </entry>
       </elementAttributes>
       <pos x="240" y="460"/>
@@ -73,7 +84,7 @@
       <elementAttributes>
         <entry>
           <string>Label</string>
-          <string>OUT8_LOAD</string>
+          <string>/OUT8_LOAD</string>
         </entry>
       </elementAttributes>
       <pos x="240" y="740"/>
@@ -155,16 +166,16 @@
       <elementName>Splitter</elementName>
       <elementAttributes>
         <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
           <string>Input Splitting</string>
           <string>1,1,1,1</string>
         </entry>
         <entry>
           <string>Output Splitting</string>
           <string>4</string>
-        </entry>
-        <entry>
-          <string>rotation</string>
-          <rotation rotation="2"/>
         </entry>
       </elementAttributes>
       <pos x="420" y="1100"/>
@@ -207,80 +218,14 @@
       <elementAttributes>
         <entry>
           <string>Label</string>
-          <string>OUT8_0</string>
+          <string>OUT8_LO</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>4</int>
         </entry>
       </elementAttributes>
       <pos x="1500" y="1480"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Out</elementName>
-      <elementAttributes>
-        <entry>
-          <string>Label</string>
-          <string>OUT8_1</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1500" y="1520"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Out</elementName>
-      <elementAttributes>
-        <entry>
-          <string>Label</string>
-          <string>OUT8_2</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1500" y="1560"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Out</elementName>
-      <elementAttributes>
-        <entry>
-          <string>Label</string>
-          <string>OUT8_3</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1500" y="1600"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Out</elementName>
-      <elementAttributes>
-        <entry>
-          <string>Label</string>
-          <string>OUT8_4</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1500" y="1640"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Out</elementName>
-      <elementAttributes>
-        <entry>
-          <string>Label</string>
-          <string>OUT8_5</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1500" y="1680"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Out</elementName>
-      <elementAttributes>
-        <entry>
-          <string>Label</string>
-          <string>OUT8_6</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1500" y="1720"/>
-    </visualElement>
-    <visualElement>
-      <elementName>Out</elementName>
-      <elementAttributes>
-        <entry>
-          <string>Label</string>
-          <string>OUT8_7</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1500" y="1760"/>
     </visualElement>
     <visualElement>
       <elementName>Text</elementName>
@@ -303,16 +248,6 @@
       <pos x="1200" y="1280"/>
     </visualElement>
     <visualElement>
-      <elementName>Splitter</elementName>
-      <elementAttributes>
-        <entry>
-          <string>Output Splitting</string>
-          <string>1,1,1,1,1,1,1,1</string>
-        </entry>
-      </elementAttributes>
-      <pos x="1040" y="1480"/>
-    </visualElement>
-    <visualElement>
       <elementName>Text</elementName>
       <elementAttributes>
         <entry>
@@ -326,6 +261,30 @@ is also ok</string>
         </entry>
       </elementAttributes>
       <pos x="1440" y="400"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>OUT8_HI</string>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>4</int>
+        </entry>
+      </elementAttributes>
+      <pos x="1500" y="1540"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="260" y="740"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Not</elementName>
+      <elementAttributes/>
+      <pos x="260" y="460"/>
     </visualElement>
   </visualElements>
   <wires>
@@ -346,18 +305,6 @@ is also ok</string>
       <p2 x="1140" y="960"/>
     </wire>
     <wire>
-      <p1 x="1440" y="1600"/>
-      <p2 x="1500" y="1600"/>
-    </wire>
-    <wire>
-      <p1 x="1060" y="1600"/>
-      <p2 x="1380" y="1600"/>
-    </wire>
-    <wire>
-      <p1 x="1060" y="1540"/>
-      <p2 x="1440" y="1540"/>
-    </wire>
-    <wire>
       <p1 x="500" y="580"/>
       <p2 x="520" y="580"/>
     </wire>
@@ -366,12 +313,8 @@ is also ok</string>
       <p2 x="660" y="580"/>
     </wire>
     <wire>
-      <p1 x="1000" y="1480"/>
-      <p2 x="1040" y="1480"/>
-    </wire>
-    <wire>
-      <p1 x="1060" y="1480"/>
-      <p2 x="1500" y="1480"/>
+      <p1 x="380" y="1540"/>
+      <p2 x="1500" y="1540"/>
     </wire>
     <wire>
       <p1 x="860" y="520"/>
@@ -406,12 +349,20 @@ is also ok</string>
       <p2 x="1140" y="1160"/>
     </wire>
     <wire>
+      <p1 x="1000" y="1480"/>
+      <p2 x="1500" y="1480"/>
+    </wire>
+    <wire>
       <p1 x="440" y="780"/>
       <p2 x="1020" y="780"/>
     </wire>
     <wire>
-      <p1 x="240" y="460"/>
+      <p1 x="300" y="460"/>
       <p2 x="400" y="460"/>
+    </wire>
+    <wire>
+      <p1 x="240" y="460"/>
+      <p2 x="260" y="460"/>
     </wire>
     <wire>
       <p1 x="400" y="460"/>
@@ -436,10 +387,6 @@ is also ok</string>
     <wire>
       <p1 x="1020" y="1100"/>
       <p2 x="1120" y="1100"/>
-    </wire>
-    <wire>
-      <p1 x="1400" y="1680"/>
-      <p2 x="1500" y="1680"/>
     </wire>
     <wire>
       <p1 x="760" y="400"/>
@@ -470,10 +417,6 @@ is also ok</string>
       <p2 x="1140" y="1040"/>
     </wire>
     <wire>
-      <p1 x="1060" y="1620"/>
-      <p2 x="1360" y="1620"/>
-    </wire>
-    <wire>
       <p1 x="500" y="660"/>
       <p2 x="520" y="660"/>
     </wire>
@@ -488,14 +431,6 @@ is also ok</string>
     <wire>
       <p1 x="240" y="1300"/>
       <p2 x="460" y="1300"/>
-    </wire>
-    <wire>
-      <p1 x="1460" y="1560"/>
-      <p2 x="1500" y="1560"/>
-    </wire>
-    <wire>
-      <p1 x="1060" y="1560"/>
-      <p2 x="1420" y="1560"/>
     </wire>
     <wire>
       <p1 x="800" y="600"/>
@@ -526,24 +461,12 @@ is also ok</string>
       <p2 x="1120" y="920"/>
     </wire>
     <wire>
-      <p1 x="380" y="1500"/>
-      <p2 x="1040" y="1500"/>
-    </wire>
-    <wire>
-      <p1 x="1060" y="1500"/>
-      <p2 x="1480" y="1500"/>
-    </wire>
-    <wire>
       <p1 x="400" y="860"/>
       <p2 x="760" y="860"/>
     </wire>
     <wire>
       <p1 x="760" y="860"/>
       <p2 x="1320" y="860"/>
-    </wire>
-    <wire>
-      <p1 x="1360" y="1760"/>
-      <p2 x="1500" y="1760"/>
     </wire>
     <wire>
       <p1 x="700" y="1120"/>
@@ -598,10 +521,6 @@ is also ok</string>
       <p2 x="660" y="420"/>
     </wire>
     <wire>
-      <p1 x="240" y="740"/>
-      <p2 x="800" y="740"/>
-    </wire>
-    <wire>
       <p1 x="240" y="1380"/>
       <p2 x="640" y="1380"/>
     </wire>
@@ -614,8 +533,12 @@ is also ok</string>
       <p2 x="1320" y="1380"/>
     </wire>
     <wire>
-      <p1 x="1420" y="1640"/>
-      <p2 x="1500" y="1640"/>
+      <p1 x="240" y="740"/>
+      <p2 x="260" y="740"/>
+    </wire>
+    <wire>
+      <p1 x="300" y="740"/>
+      <p2 x="800" y="740"/>
     </wire>
     <wire>
       <p1 x="860" y="680"/>
@@ -638,10 +561,6 @@ is also ok</string>
       <p2 x="1140" y="1000"/>
     </wire>
     <wire>
-      <p1 x="1060" y="1580"/>
-      <p2 x="1400" y="1580"/>
-    </wire>
-    <wire>
       <p1 x="640" y="620"/>
       <p2 x="780" y="620"/>
     </wire>
@@ -656,14 +575,6 @@ is also ok</string>
     <wire>
       <p1 x="480" y="880"/>
       <p2 x="1080" y="880"/>
-    </wire>
-    <wire>
-      <p1 x="1480" y="1520"/>
-      <p2 x="1500" y="1520"/>
-    </wire>
-    <wire>
-      <p1 x="1060" y="1520"/>
-      <p2 x="1460" y="1520"/>
     </wire>
     <wire>
       <p1 x="860" y="560"/>
@@ -712,10 +623,6 @@ is also ok</string>
     <wire>
       <p1 x="860" y="820"/>
       <p2 x="1080" y="820"/>
-    </wire>
-    <wire>
-      <p1 x="1380" y="1720"/>
-      <p2 x="1500" y="1720"/>
     </wire>
     <wire>
       <p1 x="1020" y="1080"/>
@@ -770,10 +677,6 @@ is also ok</string>
       <p2 x="320" y="1160"/>
     </wire>
     <wire>
-      <p1 x="1480" y="1500"/>
-      <p2 x="1480" y="1520"/>
-    </wire>
-    <wire>
       <p1 x="1100" y="1060"/>
       <p2 x="1100" y="1160"/>
     </wire>
@@ -794,10 +697,6 @@ is also ok</string>
       <p2 x="1420" y="1200"/>
     </wire>
     <wire>
-      <p1 x="1420" y="1560"/>
-      <p2 x="1420" y="1640"/>
-    </wire>
-    <wire>
       <p1 x="1040" y="1040"/>
       <p2 x="1040" y="1120"/>
     </wire>
@@ -812,10 +711,6 @@ is also ok</string>
     <wire>
       <p1 x="1360" y="1120"/>
       <p2 x="1360" y="1420"/>
-    </wire>
-    <wire>
-      <p1 x="1360" y="1620"/>
-      <p2 x="1360" y="1760"/>
     </wire>
     <wire>
       <p1 x="400" y="460"/>
@@ -886,10 +781,6 @@ is also ok</string>
       <p2 x="800" y="740"/>
     </wire>
     <wire>
-      <p1 x="1440" y="1540"/>
-      <p2 x="1440" y="1600"/>
-    </wire>
-    <wire>
       <p1 x="1060" y="1080"/>
       <p2 x="1060" y="1120"/>
     </wire>
@@ -900,10 +791,6 @@ is also ok</string>
     <wire>
       <p1 x="1380" y="1160"/>
       <p2 x="1380" y="1440"/>
-    </wire>
-    <wire>
-      <p1 x="1380" y="1600"/>
-      <p2 x="1380" y="1720"/>
     </wire>
     <wire>
       <p1 x="1000" y="1120"/>
@@ -970,10 +857,6 @@ is also ok</string>
       <p2 x="500" y="680"/>
     </wire>
     <wire>
-      <p1 x="1460" y="1520"/>
-      <p2 x="1460" y="1560"/>
-    </wire>
-    <wire>
       <p1 x="1080" y="480"/>
       <p2 x="1080" y="820"/>
     </wire>
@@ -998,16 +881,12 @@ is also ok</string>
       <p2 x="440" y="780"/>
     </wire>
     <wire>
-      <p1 x="1400" y="1580"/>
-      <p2 x="1400" y="1680"/>
-    </wire>
-    <wire>
       <p1 x="380" y="1100"/>
       <p2 x="380" y="1160"/>
     </wire>
     <wire>
       <p1 x="380" y="1160"/>
-      <p2 x="380" y="1500"/>
+      <p2 x="380" y="1540"/>
     </wire>
     <wire>
       <p1 x="1020" y="560"/>

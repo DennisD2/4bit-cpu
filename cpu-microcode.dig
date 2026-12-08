@@ -27,7 +27,7 @@
         </entry>
         <entry>
           <string>Bits</string>
-          <int>25</int>
+          <int>27</int>
         </entry>
         <entry>
           <string>Data</string>
@@ -92,11 +92,11 @@
       <elementAttributes>
         <entry>
           <string>Input Splitting</string>
-          <string>25</string>
+          <string>27</string>
         </entry>
         <entry>
           <string>Output Splitting</string>
-          <string>1,1,1,1,1,1,1,1,1,1,1,1,1,4,1,1,1,1,1,1,1,1</string>
+          <string>1,1,1,1,1,1,1,1,1,1,1,1,1,4,1,1,1,1,1,1,1,1,1,1</string>
         </entry>
       </elementAttributes>
       <pos x="340" y="40"/>
@@ -375,6 +375,26 @@
       </elementAttributes>
       <pos x="700" y="580"/>
     </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>/OUT8_OE</string>
+        </entry>
+      </elementAttributes>
+      <pos x="700" y="620"/>
+    </visualElement>
+    <visualElement>
+      <elementName>Out</elementName>
+      <elementAttributes>
+        <entry>
+          <string>Label</string>
+          <string>/OUT8_LOAD</string>
+        </entry>
+      </elementAttributes>
+      <pos x="700" y="660"/>
+    </visualElement>
   </visualElements>
   <wires>
     <wire>
@@ -462,6 +482,10 @@
       <p2 x="700" y="340"/>
     </wire>
     <wire>
+      <p1 x="540" y="660"/>
+      <p2 x="700" y="660"/>
+    </wire>
+    <wire>
       <p1 x="360" y="280"/>
       <p2 x="620" y="280"/>
     </wire>
@@ -488,6 +512,10 @@
     <wire>
       <p1 x="360" y="160"/>
       <p2 x="500" y="160"/>
+    </wire>
+    <wire>
+      <p1 x="360" y="480"/>
+      <p2 x="560" y="480"/>
     </wire>
     <wire>
       <p1 x="460" y="-100"/>
@@ -546,6 +574,10 @@
       <p2 x="700" y="300"/>
     </wire>
     <wire>
+      <p1 x="560" y="620"/>
+      <p2 x="700" y="620"/>
+    </wire>
+    <wire>
       <p1 x="360" y="240"/>
       <p2 x="580" y="240"/>
     </wire>
@@ -568,6 +600,10 @@
     <wire>
       <p1 x="620" y="500"/>
       <p2 x="700" y="500"/>
+    </wire>
+    <wire>
+      <p1 x="360" y="500"/>
+      <p2 x="540" y="500"/>
     </wire>
     <wire>
       <p1 x="-40" y="120"/>
@@ -666,6 +702,10 @@
       <p2 x="560" y="220"/>
     </wire>
     <wire>
+      <p1 x="560" y="480"/>
+      <p2 x="560" y="620"/>
+    </wire>
+    <wire>
       <p1 x="180" y="40"/>
       <p2 x="180" y="60"/>
     </wire>
@@ -704,6 +744,10 @@
     <wire>
       <p1 x="540" y="60"/>
       <p2 x="540" y="200"/>
+    </wire>
+    <wire>
+      <p1 x="540" y="500"/>
+      <p2 x="540" y="660"/>
     </wire>
   </wires>
   <measurementOrdering/>
