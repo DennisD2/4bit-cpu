@@ -20,7 +20,8 @@ various registers and other fancy things.
 * 74181 ALU (registers ACC,B)
 * PC program counter register
 * IR instruction register
-* OUT output register
+* OUT output register (4-bit)
+* OUT8 output register (8-bit)
 * IN input port/register
 
 #### RAM
@@ -47,24 +48,24 @@ In following table:
 * x means a 4-bit value [0 .. 0xF]
 * adr means an 8-bit memory address [0 .. 0xFF]
 
-| OpCode | Mnemnonic | Meaning                                |
-|--------|-----------|----------------------------------------|
-| 0x     | NOP       | No Operation                           |
-| 1x     | LDI x     | Load immediatedly value x to ACC       |
-| 2x     | LDA adr   | Read from RAM address adr to ACC       |
-| 3x     | STA adr   | Store ACC to RAM address adr           |
-| 4x     | ADDI x    | Add immediatedly value x to ACC        |
-| 5x     | SUBI x    | Subtract immediatedly value x from ACC |
-| 6x     | JMP adr   | Jump to adr                            |
-| 7x     | JZ adr    | Jump to adr, if zero flag is set       |
-| 8x     | JC adr    | Jump to adr, if carry flag is set      |
-| 9x     |           |                                        |
-| Ax     |           |                                        |
-| Bx     |           |                                        |
-| Cx     |           |                                        |
-| Dx     | IN        | Copy value of input bits to ACC        |
-| E0     | OUT       | copy value of ACC to OUT register      |
-| F0     | HALT      | Halt CPU, stops any execution          |
+| OpCode | Mnemnonic | Meaning                                          |
+|--------|-----------|--------------------------------------------------|
+| 0x     | NOP       | No Operation                                     |
+| 1x     | LDI x     | Load immediatedly value x to ACC                 |
+| 2x     | LDA adr   | Read from RAM address adr to ACC                 |
+| 3x     | STA adr   | Store ACC to RAM address adr                     |
+| 4x     | ADDI x    | Add immediatedly value x to ACC                  |
+| 5x     | SUBI x    | Subtract immediatedly value x from ACC           |
+| 6x     | JMP adr   | Jump to adr                                      |
+| 7x     | JZ adr    | Jump to adr, if zero flag is set                 |
+| 8x     | JC adr    | Jump to adr, if carry flag is set                |
+| 9x     | MOV B,A   | Copy ACC to B register                           |
+| Ax     | OUT8      | Copy value of ACC and B to OUT8 register (8-bit) |
+| Bx     |           |                                                  |
+| Cx     |           |                                                  |
+| Dx     | IN        | Copy value of input bits to ACC                  |
+| E0     | OUT       | copy value of ACC to OUT register (4-bit)        |
+| F0     | HALT      | Halt CPU, stops any execution                    |
 
 The following subsections contain simple programs to test.
 
@@ -163,9 +164,24 @@ D0 E0 60 00
 ```
 which translates to:
 ```
-0x00: 0xD0          IN
-0x01: 0xE0          OUT
-0x02: 0x60 0x00     JMP   0x00
+0x00: 0xD0          IN            ; read from input port to ACC
+0x01: 0xE0          OUT           ; write ACC to output port
+0x02: 0x60 0x00     JMP   0x00    ; start over
+```
+
+### MOV B,A
+``` 
+v2.0 raw
+15 90 10 45 E0 F0
+```
+which translates to (some not very useful test code):
+```
+0x00: 0x15          LDI   5
+0x01: 0x90          MOV   B,A     ; (in simulation, we see B becoming A)
+0x00: 0x10          LDI   0     
+0x01: 0x45          ADDI  5       ; (this overwrites B-value just copied)
+0x08:   0xE0        OUT
+0x09:   0xF0        HLT
 ```
 
 ### OUT8
@@ -177,10 +193,10 @@ v2.0 raw
 ```
 which translates to:
 ```
-0x00: 0x13          LDI   13
-0x01: 0x90          MOV   B,A
-0x02: 0x15          LDI   15
-0x03: 0xA0          OUT8
+0x00: 0x13          LDI   13    ; ACC := 3
+0x01: 0x90          MOV   B,A   ; B := ACC (so B=3)
+0x02: 0x15          LDI   15    ; ACC := 5
+0x03: 0xA0          OUT8        ; write out ACC<<4+B to OUT8 port
 0x04: 0xF0          HLT
 ```
 
@@ -483,6 +499,7 @@ Zero flag of ALU is provided at ALU output pin ALU_CARRY.
 
 #### MOV B,A
 Copy A value to B.
+This is useful if we want to use opcode OUT8, which needs values in ACC and B.
 
 | Step | ROM Address | ROM value (hex) | Controls        | Meaning             |
 |------|-------------|-----------------|-----------------|---------------------|
