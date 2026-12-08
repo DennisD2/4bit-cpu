@@ -331,7 +331,7 @@ control lines.
 |------|-------------|-----------------|-----------------|---------------------|
 | T0   | 0           | 000408          | RAM_OE, IR_LOAD | Fetch byte from RAM |
 | T1   | 1           | 000001          | PC_INC          | Increment PC        |
-| T2   | 2           | 000001          | STEP_RST        | restart stepper     |  
+| T2   | 2           | 080000          | STEP_RST        | restart stepper     |  
 
 #### LDI x
 
@@ -355,7 +355,7 @@ operation. We are in arithmetic mode.
 | T4   | 24          | 080000          | STEP_RST                      | restart stepper     |
 
 #### SUBI x
-In step T3, a minus operation is done inside ALU. ALU_S = 6 is function code to do plus
+In step T3, a minus operation is done inside ALU. ALU_S = 6 is function code to do minus
 operation. We are in arithmetic mode.
 
 | Step | ROM Address | ROM value (hex) | Controls                      | Meaning             |
@@ -363,12 +363,8 @@ operation. We are in arithmetic mode.
 | T0   | 28          | 000408          | RAM_OE, IR_LOAD               | Fetch byte from RAM |
 | T1   | 29          | 000001          | PC_INC                        | Increment PC        |
 | T2   | 2A          | 000120          | IR_OE, B_LOAD                 | B := x              |
-| T3   | 2B          | 20C090          | ALU_S=6, CN, ALU_M=0, ALU_CN=0, ALU_OE=1, ACC_LOAD | ACC := ACC + B      |
+| T3   | 2B          | 20C090          | ALU_S=6, CN, ALU_M=0, ALU_CN=0, ALU_OE=1, ACC_LOAD | ACC := ACC - B |
 | T4   | 2C          | 080000          | STEP_RST                      | restart stepper     |
-
-(SUBI x in Zeile 0x28, Takt T3 = 0x0C090: ALU_S = 6 (0x0C000), 
-ALU_M = 0, ALU_CN = 0, ALU_OE = 1 (0x80), 
-ACC_LOAD = 1 (0x10) → berechnet ACC - x mit 74181 ALU!)
 
 #### OUT
 Copy ACC to OUT register.
@@ -457,8 +453,18 @@ Zero flag of ALU is provided at ALU output pin ALU_CARRY.
 |------|-------------|-----------------|-------------------------------|----------------------------------------------------------------------|
 | T0   | 38          | 000408          | RAM_OE, IR_LOAD               | Fetch byte from RAM                                                  |
 | T1   | 39          | 000001          | PC_INC                        | Increment PC                                                         |
-| T2   | 3A          | 800401          | COND_JC=1, RAM_OE=1, PC_INC=1 | if carry flag is set, then PC := [RAM], load address from RAM into PC |
+| T2   | 3A          | 400401          | COND_JC=1, RAM_OE=1, PC_INC=1 | if carry flag is set, then PC := [RAM], load address from RAM into PC |
 | T3   | 3B          | 080000          | STEP_RST                      | restart stepper                                                      |
+
+#### MOV B,A
+Copy A value to B.
+
+| Step | ROM Address | ROM value (hex) | Controls        | Meaning             |
+|------|-------------|-----------------|-----------------|---------------------|
+| T0   | 48          | 000408          | RAM_OE, IR_LOAD | Fetch byte from RAM |
+| T1   | 49          | 000001          | PC_INC          | Increment PC        |
+| T2   | 4A          | 03E0A0          | LOAD_B, ACC_OE  | B := A              |
+| T3   | 4B          | 080000          | STEP_RST        | restart stepper     |
 
 
 ## References
