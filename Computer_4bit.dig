@@ -1177,7 +1177,7 @@ and puts it to DBUS</string>
         </entry>
         <entry>
           <string>NetName</string>
-          <string>OUT8_LOAD</string>
+          <string>/OUT8_LOAD</string>
         </entry>
       </elementAttributes>
       <pos x="1160" y="1800"/>
