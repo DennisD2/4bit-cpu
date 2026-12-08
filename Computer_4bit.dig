@@ -52,10 +52,6 @@
       <elementName>Clock</elementName>
       <elementAttributes>
         <entry>
-          <string>runRealTime</string>
-          <boolean>true</boolean>
-        </entry>
-        <entry>
           <string>Label</string>
           <string>CLOCK</string>
         </entry>
@@ -1196,10 +1192,6 @@ and puts it to DBUS</string>
       <p2 x="2320" y="780"/>
     </wire>
     <wire>
-      <p1 x="40" y="780"/>
-      <p2 x="80" y="780"/>
-    </wire>
-    <wire>
       <p1 x="180" y="780"/>
       <p2 x="220" y="780"/>
     </wire>
@@ -1310,6 +1302,10 @@ and puts it to DBUS</string>
     <wire>
       <p1 x="1400" y="1180"/>
       <p2 x="1740" y="1180"/>
+    </wire>
+    <wire>
+      <p1 x="40" y="800"/>
+      <p2 x="80" y="800"/>
     </wire>
     <wire>
       <p1 x="2200" y="800"/>
@@ -2013,7 +2009,7 @@ and puts it to DBUS</string>
     </wire>
     <wire>
       <p1 x="40" y="660"/>
-      <p2 x="40" y="780"/>
+      <p2 x="40" y="800"/>
     </wire>
     <wire>
       <p1 x="1320" y="-140"/>
