@@ -203,7 +203,6 @@ A HEX display shows current step value.
 ![cpu-stepper.png](doc/cpu-stepper.png)
 
 ### CPU Microcode
-
 The microcode uses 4 bit signal STEP8 from CPU Stepper  and
 Opcode value (from IR) to create a 7-bit address into microcode
 ROM. This ROM has 128 lines with 25-bit per line.
@@ -218,6 +217,11 @@ Digital allows to define ROM content, which is part of ROM object settings.
 The address created is 4-bits from opcode, coming from IR. This is leading
 part of address. The lower 3 bits are STEP8 signal from stepper. So we 
 have 8 words (of 25-bit length) to do everything required for some Opcode.
+
+Bit meanings (count starts with 0):
+* 5: /B_LOAD
+* 6: /OUT_LOAD
+* 7: /ALU_OE
 
 ### PC
 PC is 8-bit wide, created from two 4-bit latches 74161. 
@@ -347,7 +351,7 @@ operation. We are in arithmetic mode.
 | T0   | 20          | 000408          | RAM_OE, IR_LOAD               | Fetch byte from RAM |
 | T1   | 21          | 000001          | PC_INC                        | Increment PC        |
 | T2   | 22          | 000120          | IR_OE, B_LOAD                 | B := x              |
-| T3   | 23          | 052090          | ALU_S=9, CN, ALU_OE, ACC_LOAD | ACC := ACC + B      |
+| T3   | 23          | 252090          | ALU_S=9, CN, ALU_OE, ACC_LOAD | ACC := ACC + B      |
 | T4   | 24          | 080000          | STEP_RST                      | restart stepper     |
 
 #### SUBI x
@@ -356,11 +360,11 @@ operation. We are in arithmetic mode.
 
 | Step | ROM Address | ROM value (hex) | Controls                      | Meaning             |
 |------|-------------|-----------------|-------------------------------|---------------------|
-| T0   | 20          | 000408          | RAM_OE, IR_LOAD               | Fetch byte from RAM |
-| T1   | 21          | 000001          | PC_INC                        | Increment PC        |
-| T2   | 22          | 000120          | IR_OE, B_LOAD                 | B := x              |
-| T3   | 23          | 00C090          | ALU_S=6, CN, ALU_M=0, ALU_CN=0, ALU_OE=1, ACC_LOAD | ACC := ACC + B      |
-| T4   | 24          | 080000          | STEP_RST                      | restart stepper     |
+| T0   | 28          | 000408          | RAM_OE, IR_LOAD               | Fetch byte from RAM |
+| T1   | 29          | 000001          | PC_INC                        | Increment PC        |
+| T2   | 2A          | 000120          | IR_OE, B_LOAD                 | B := x              |
+| T3   | 2B          | 20C090          | ALU_S=6, CN, ALU_M=0, ALU_CN=0, ALU_OE=1, ACC_LOAD | ACC := ACC + B      |
+| T4   | 2C          | 080000          | STEP_RST                      | restart stepper     |
 
 (SUBI x in Zeile 0x28, Takt T3 = 0x0C090: ALU_S = 6 (0x0C000), 
 ALU_M = 0, ALU_CN = 0, ALU_OE = 1 (0x80), 
