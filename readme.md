@@ -210,10 +210,11 @@ CPU-related files:
 * [Program counter](PC_8bit.dig)
 * [Instruction register](IR.dig)
 * [ALU](ALU_4bit.dig)
-* [OUT output register](OUT_4bit.dig)
+* [OUT 4-bit output register](OUT_4bit.dig)
 * [IN input port/register](IN.dig)
 * [Address MUX](address-mux.dig)
 * [CPU Flags](cpu-flags.dig)
+* [OUT8 8-bit output register](OUT8.dig)
 
 Peripheral-related files:
 * [RAM](RAM_256x8.dig)
